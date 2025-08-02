@@ -9,13 +9,13 @@ public class PersonService
 
     public PersonService()
     {
-        _httpClient = new Http();
+        _httpClient = new HttpClient();
     }
 
     public async Task<List<Person>> GetPeopleAsync()
     {
         // get your api key from https://reqres.in/signup
-        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users?api_key=[YOUR_API_KEY]");
+        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users");
         return response?.Data ?? new List<Person>();
     }
 
