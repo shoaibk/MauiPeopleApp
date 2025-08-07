@@ -9,7 +9,8 @@ public class PersonService
 
     public PersonService()
     {
-        _httpClient = new Http();
+        _httpClient = new HttpClient();
+        _httpClient.DefaultRequestHeaders.Add("x-api-key", "reqres-free-v1");
     }
 
     public async Task<List<Person>> GetPeopleAsync()
