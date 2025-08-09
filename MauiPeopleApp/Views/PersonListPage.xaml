@@ -1,19 +1,45 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiPeopleApp.Views.PersonListPage"
              Title="People">
-    <CollectionView ItemsSource="{Binding People}" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
-        <CollectionView.ItemTemplate>
-            <DataTemplate>
-                <Grid Padding="10" ColumnDefinitions="60,*,Auto" RowDefinitions="Auto">
-                    <Image Source="{Binding avata}" WidthRequest="50" HeightRequest="50" Aspect="AspectFill" />
-                    <VerticalStackLayout Grid.Column="1" Margin="10,0">
-                        <Label Text="{Binding fulName}" FontAttributes="Bold" />
-                        <Label Text="{Binding email}" FontSize="Small" TextColor="Gray" />
-                    </VerticalStackLayout>
-                </Grid>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadPeopleCommand}">
+        <CollectionView x:Name="PeopleCollection"
+                        ItemsSource="{Binding People}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Column 1: Image -->
+                        <Image Source="{Binding Avatar}"
+                               WidthRequest="50"
+                               HeightRequest="50"
+                               Aspect="AspectFill"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Start"
+                               Margin="0,0,10,0" />
+
+                        <!-- Column 2: Text Stack -->
+                        <StackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                            <Label Text="{Binding FullName}"
+                                   FontAttributes="Bold"
+                                   FontSize="Medium" />
+                            <Label Text="{Binding Email}"
+                                   FontSize="Small"
+                                   TextColor="Gray" />
+                        </StackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
 </ContentPage>
