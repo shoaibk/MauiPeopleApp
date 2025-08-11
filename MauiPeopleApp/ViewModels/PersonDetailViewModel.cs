@@ -6,8 +6,5 @@ public class PersonDetailViewModel
 {
     public Person Person { get; }
 
-    public PersonDetailViewModel(Person person)
-    {
-        Person = person;
-    }
+    public PersonDetailViewModel(Person person) => Person = person;
 }

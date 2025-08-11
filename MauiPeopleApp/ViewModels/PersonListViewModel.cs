@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Windows.Input;
 using MauiPeopleApp.Models;
 using MauiPeopleApp.Services;
-using MauiPeopleApp.Views;
 
 namespace MauiPeopleApp.ViewModels;
 
@@ -15,13 +14,13 @@ public class PersonListViewModel : BaseViewModel
 
     public ICommand LoadPeopleCommand { get; }
 
-    public PersonListViewModel()
+    public PersonListViewModel(PersonService personService)
     {
-        _personService = new PersonService();
-        LoadPeopleCommand = new Command(async () => await LoadPeople());
+        _personService = personService;
+        LoadPeopleCommand = new Command(async () => await LoadPeopleAsync());
     }
 
-    private async Task LoadPeople()
+    public async Task LoadPeopleAsync()
     {
         if (IsBusy) return;
         IsBusy = true;
