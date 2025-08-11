@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:views="clr-namespace:MauiPeopleApp.Views"
-       x:Class="MauiPeopleApp.AppShell">
-    <ShellContent Title="People" ContentTemplate="{DataTemplate views:PersonDetailPage}" />
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MauiPeopleApp.Views"
+    x:Class="MauiPeopleApp.AppShell">
+    
+    <TabBar>
+        <ShellContent
+            Title="Login"
+            Route="login"
+            ContentTemplate="{DataTemplate views:LoginPage}" />
+        <ShellContent
+            Title="People"
+            Route="people"
+            ContentTemplate="{DataTemplate views:PersonListPage}" />
+    </TabBar>
 </Shell>

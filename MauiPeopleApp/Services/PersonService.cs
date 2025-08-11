@@ -1,4 +1,6 @@
+
 using System.Net.Http.Json;
+using System.Text.Json.Serialization;
 using MauiPeopleApp.Models;
 
 namespace MauiPeopleApp.Services;
@@ -9,18 +11,26 @@ public class PersonService
 
     public PersonService()
     {
-        _httpClient = new Http();
+        _httpClient = new HttpClient { BaseAddress = new Uri("https://reqres.in/") };
     }
 
     public async Task<List<Person>> GetPeopleAsync()
     {
-        // get your api key from https://reqres.in/signup
-        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users?api_key=[YOUR_API_KEY]");
-        return response?.Data ?? new List<Person>();
+        try
+        {
+            var resp = await _httpClient.GetFromJsonAsync<ApiResponse>("api/users?api_key=reqres-free-v1");
+            return resp?.Data ?? new List<Person>();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("GetPeopleAsync error: " + ex);
+            throw;
+        }
     }
 
     private class ApiResponse
     {
+        [JsonPropertyName("data")]
         public List<Person> Data { get; set; }
     }
 }

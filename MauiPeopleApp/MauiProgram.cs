@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Plugin.Fingerprint;
 
 namespace MauiPeopleApp;
 
