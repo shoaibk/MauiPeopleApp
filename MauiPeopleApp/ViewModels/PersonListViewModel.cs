@@ -15,9 +15,9 @@ public class PersonListViewModel : BaseViewModel
 
     public ICommand LoadPeopleCommand { get; }
 
-    public PersonListViewModel()
+    public PersonListViewModel(PersonService personService)
     {
-        _personService = new PersonService();
+        _personService = personService;
         LoadPeopleCommand = new Command(async () => await LoadPeople());
     }
 

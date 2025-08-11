@@ -2,10 +2,18 @@
 
 public partial class App : Application
 {
-    public App()
+    public App(IServiceProvider serviceProvider)
     {
         InitializeComponent();
-        MainPage = new AppShell();
     }
 
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var serviceProvider = Handler?.MauiContext?.Services;
+        if (serviceProvider == null)
+        {
+            throw new InvalidOperationException("Service provider is not available");
+        }
+        return new Window(serviceProvider.GetRequiredService<AppShell>());
+    }
 }
