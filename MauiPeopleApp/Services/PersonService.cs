@@ -6,21 +6,20 @@ namespace MauiPeopleApp.Services;
 public class PersonService
 {
     private readonly HttpClient _httpClient;
-
-    public PersonService()
+    
+    public PersonService(HttpClient httpClient)
     {
-        _httpClient = new Http();
+        _httpClient = httpClient;
     }
 
     public async Task<List<Person>> GetPeopleAsync()
     {
-        // get your api key from https://reqres.in/signup
-        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users?api_key=[YOUR_API_KEY]");
+        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users?page=1");
         return response?.Data ?? new List<Person>();
     }
 
-    private class ApiResponse
+    private sealed class ApiResponse
     {
-        public List<Person> Data { get; set; }
+        public List<Person> Data { get; set; } = new();
     }
 }
