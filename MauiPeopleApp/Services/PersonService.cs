@@ -1,26 +1,57 @@
-using System.Net.Http.Json;
 using MauiPeopleApp.Models;
 
 namespace MauiPeopleApp.Services;
 
 public class PersonService
 {
-    private readonly HttpClient _httpClient;
-
-    public PersonService()
-    {
-        _httpClient = new Http();
-    }
-
     public async Task<List<Person>> GetPeopleAsync()
     {
-        // get your api key from https://reqres.in/signup
-        var response = await _httpClient.GetFromJsonAsync<ApiResponse>("https://reqres.in/api/users?api_key=[YOUR_API_KEY]");
-        return response?.Data ?? new List<Person>();
-    }
-
-    private class ApiResponse
-    {
-        public List<Person> Data { get; set; }
+        // Simulate async operation
+        await Task.Delay(500);
+        
+        // Return mock data
+        return new List<Person>
+        {
+            new Person
+            {
+                Id = 1,
+                First_Name = "John",
+                Last_Name = "Doe",
+                Email = "john.doe@example.com",
+                Avatar = "https://via.placeholder.com/150/512BD4/FFFFFF?text=JD"
+            },
+            new Person
+            {
+                Id = 2,
+                First_Name = "Jane",
+                Last_Name = "Smith",
+                Email = "jane.smith@example.com",
+                Avatar = "https://via.placeholder.com/150/512BD4/FFFFFF?text=JS"
+            },
+            new Person
+            {
+                Id = 3,
+                First_Name = "Mike",
+                Last_Name = "Johnson",
+                Email = "mike.johnson@example.com",
+                Avatar = "https://via.placeholder.com/150/512BD4/FFFFFF?text=MJ"
+            },
+            new Person
+            {
+                Id = 4,
+                First_Name = "Sarah",
+                Last_Name = "Williams",
+                Email = "sarah.williams@example.com",
+                Avatar = "https://via.placeholder.com/150/512BD4/FFFFFF?text=SW"
+            },
+            new Person
+            {
+                Id = 5,
+                First_Name = "David",
+                Last_Name = "Brown",
+                Email = "david.brown@example.com",
+                Avatar = "https://via.placeholder.com/150/512BD4/FFFFFF?text=DB"
+            }
+        };
     }
 }
