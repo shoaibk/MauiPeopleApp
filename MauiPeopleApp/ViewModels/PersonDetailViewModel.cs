@@ -1,13 +1,21 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using MauiPeopleApp.Models;
 
 namespace MauiPeopleApp.ViewModels;
 
-public class PersonDetailViewModel
+[QueryProperty(nameof(Person), "Person")]
+public partial class PersonDetailViewModel : BaseViewModel
 {
-    public Person Person { get; }
-
-    public PersonDetailViewModel(Person person)
+    public PersonDetailViewModel()
     {
-        Person = person;
+        
+    }
+
+    [ObservableProperty]
+    private Person person;
+
+    partial void OnPersonChanged(Person value)
+    {
+        Title = value.FullName;
     }
 }
