@@ -5,20 +5,29 @@ namespace MauiPeopleApp.Views;
 
 public partial class PersonListPage : ContentPage
 {
-    private PersonListViewModel ViewModel => BindingContext as PersonListViewModel;
-
-    public PersonListPage()
+    public PersonListPage(PersonListViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new PersonListViewModel();
+        BindingContext = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        if (ViewModel.People.Count == 0)
-            ViewModel.LoadPeopleCommand.Execute(null);
+
+        await ((PersonListViewModel)BindingContext).InitializeAsync();
     }
 
+    private async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is not Person person)
+            return;
 
+        await Shell.Current.GoToAsync(nameof(PersonDetailPage), true, new Dictionary<string, object>
+        {
+            { "Person", person }
+        });
+
+        ((CollectionView)sender).SelectedItem = null;
+    }
 }
